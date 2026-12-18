@@ -2,6 +2,8 @@ package com.daily.code.buffer.spring_data_jpa.Repository;
 
 import com.daily.code.buffer.spring_data_jpa.Entity.Course;
 import com.daily.code.buffer.spring_data_jpa.Entity.CourseMaterial;
+import com.daily.code.buffer.spring_data_jpa.Entity.Student;
+import com.daily.code.buffer.spring_data_jpa.Entity.Teacher;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -35,5 +37,7 @@ class CourseMaterialRepositoryTest {
         List<CourseMaterial> courseMaterials = courseMaterialRepository.findAll();
         System.out.println("Course Materials: " + courseMaterials);
     }
+
+
 
 }

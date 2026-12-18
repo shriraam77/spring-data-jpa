@@ -1,6 +1,7 @@
 package com.daily.code.buffer.spring_data_jpa.Repository;
 
 import com.daily.code.buffer.spring_data_jpa.Entity.Course;
+import com.daily.code.buffer.spring_data_jpa.Entity.Student;
 import com.daily.code.buffer.spring_data_jpa.Entity.Teacher;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -91,6 +92,32 @@ class CourseRepositoryTest {
 
         System.out.println("courses by Title = " + courses);
         System.out.println("courses by credit = " + courses);
+    }
+
+    @Test
+    public void saveCourseWithStudentAndTeacher() {
+
+        Teacher teacher = Teacher.builder()
+                .firstName("Lizze")
+                .lastName("Morgan")
+                .build();
+
+        Student student = Student.builder()
+                .firstName("Abhishek")
+                .lastName("Singh")
+                .emailId("abhishek@gmail.com")
+                .build();
+
+        Course course = Course
+                .builder()
+                .title("AI")
+                .credit(12)
+                .teacher(teacher)
+                .build();
+
+        course.addStudents(student);
+
+        courseRepository.save(course);
     }
 
 }
