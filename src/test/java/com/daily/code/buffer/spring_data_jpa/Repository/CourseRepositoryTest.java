@@ -89,7 +89,8 @@ class CourseRepositoryTest {
                 courseRepository.findAll(sortByTitle)
                         .getContent();
 
-        System.out.println("courses = " + courses);
+        System.out.println("courses by Title = " + courses);
+        System.out.println("courses by credit = " + courses);
     }
 
 }
